@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set UP | Arma tu espacio con el combo ideal</title>
+    <meta name="description" content="Encuentra el combo ideal para crear tu espacio de estudio, trabajo, gaming o entretenimiento. Cuéntanos qué necesitas y cuánto quieres invertir.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= VARIABLES GLOBALES (EDITABLES) ================= */
+        :root {
+            --brand-black: #111827;      /* Negro / Carbón */
+            --brand-white: #FFFFFF;      /* Blanco */
+            --brand-gray-light: #F9FAFB; /* Gris muy claro para fondos */
+            --brand-gray: #E5E7EB;       /* Gris medio para bordes */
+            --brand-gray-dark: #4B5563;  /* Gris oscuro para textos secundarios */
+            --brand-accent: #3B82F6;     /* Azul eléctrico moderno/claro */
+            --brand-accent-hover: #2563EB;
+            --wa-color: #25D366;         /* Verde WhatsApp */
+            
+            --font-main: 'Inter', sans-serif;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ================= RESET Y BASE ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-family: var(--font-main); color: var(--brand-black); }
+        body { background-color: var(--brand-white); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+        
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section-padding { padding: 5rem 0; }
+        .text-center { text-align: center; }
+
+        /* ================= TIPOGRAFÍA ================= */
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.5rem; }
+        p { color: var(--brand-gray-dark); margin-bottom: 1rem; }
+
+        /* ================= BOTONES ================= */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: var(--brand-accent);
+            color: var(--brand-white);
+        }
+        .btn-primary:hover {
+            background-color: var(--brand-accent-hover);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brand-white);
+            border: 2px solid var(--brand-white);
+        }
+        .btn-outline:hover {
+            background-color: var(--brand-white);
+            color: var(--brand-black);
+        }
+        .btn-wa { background-color: var(--wa-color); color: white; }
+        .btn-wa:hover { background-color: #1EBE5D; }
+
+        /* ================= HEADER ================= */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--brand-gray);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo img { height: 45px; width: auto; object-fit: contain; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-weight: 600; font-size: 0.9rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--brand-accent); }
+        
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+        /* ================= HERO ================= */
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 5rem;
+            background-color: var(--brand-black);
+            color: var(--brand-white);
+            text-align: center;
+        }
+        .hero h1 { color: var(--brand-white); margin-bottom: 1.5rem; }
+        .hero p { color: var(--brand-gray); font-size: 1.1rem; max-width: 700px; margin: 0 auto 2rem auto; }
+        .hero .frase { font-size: 0.9rem; margin-top: 1.5rem; color: #9CA3AF; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .hero-image {
+            margin-top: 4rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* ================= TARJETAS GENERALES ================= */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .card {
+            background: var(--brand-white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--brand-gray);
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+        /* ================= PROBLEMA ================= */
+        .problema-bg { background-color: var(--brand-gray-light); }
+        
+        /* ================= CÓMO FUNCIONA ================= */
+        .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--brand-accent);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        /* ================= ESPACIOS ================= */
+        .espacio-card { padding: 0; overflow: hidden; }
+        .espacio-img { height: 200px; background-size: cover; background-position: center; }
+        .espacio-content { padding: 1.5rem; }
+
+        /* ================= COMBOS ================= */
+        .combo-card { display: flex; flex-direction: column; height: 100%; }
+        .combo-price { font-size: 1.5rem; font-weight: 700; color: var(--brand-black); margin: 1rem 0; }
+        .combo-list { margin-bottom: 2rem; flex-grow: 1; }
+        .combo-list li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .combo-list li::before { content: "✓"; color: var(--brand-accent); font-weight: bold; }
+
+        /* ================= PERSONALIZACIÓN & FORM INTERACTIVO ================= */
+        .form-container {
+            background: var(--brand-black);
+            color: var(--brand-white);
+            padding: 3rem;
+            border-radius: var(--radius);
+        }
+        .form-container h2 { color: var(--brand-white); }
+        .form-group { margin-bottom: 2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem; }
+        .options-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .option-label {
+            padding: 0.8rem 1.2rem;
+            border: 1px solid var(--brand-gray-dark);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .option-label:hover { border-color: var(--brand-accent); }
+        .options-grid input[type="radio"] { display: none; }
+        .options-grid input[type="radio"]:checked + .option-label {
+            background-color: var(--brand-accent);
+            border-color: var(--brand-accent);
+            color: var(--brand-white);
+        }
+
+        /* ================= FAQ ================= */
+        .faq-item {
+            border-bottom: 1px solid var(--brand-gray);
+            padding: 1.5rem 0;
+            cursor: pointer;
+        }
+        .faq-question { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.1rem; }
+        .faq-answer { margin-top: 1rem; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        
+        /* ================= CTA FINAL ================= */
+        .cta-final { background-color: var(--brand-gray-light); text-align: center; }
+
+        /* ================= FOOTER ================= */
+        footer { background-color: var(--brand-black); color: var(--brand-white); padding: 4rem 0 2rem; }
+        footer a { color: var(--brand-gray); transition: var(--transition); }
+        footer a:hover { color: var(--brand-white); }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem; }
+        .footer-bottom { text-align: center; border-top: 1px solid var(--brand-gray-dark); padding-top: 2rem; color: var(--brand-gray-dark); font-size: 0.9rem; }
+
+        /* ================= WIDGET WHATSAPP ================= */
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--wa-color);
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        .wa-float:hover { transform: scale(1.1); }
+
+        /* ================= RESPONSIVO ================= */
+        @media (max-width: 968px) {
+            .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--brand-white);
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--brand-gray);
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; color: var(--brand-black); }
+            
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // CONFIGURACIÓN PRINCIPAL
+        const WHATSAPP_NUMBER = "51998112578"; // Número editable (Ej: Perú +51)
+        
+        // Función general para links de WhatsApp
+        function getWaLink(text) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+    </script>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <!-- Se integra la imagen del logotipo enviado -->
+                <img src="logo.png" alt="Set UP Logo" onerror="this.onerror=null; this.src='https://placehold.co/150x45/111827/FFF?text=Set+UP';">
+            </div>
+            <nav class="nav-links">
+                <a href="#problema">Problema</a>
+                <a href="#como-funciona">Cómo Funciona</a>
+                <a href="#combos">Combos</a>
+                <a href="#personalizar">Armar Combo</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Tu espacio. Tu estilo. Tu Set UP.</h1>
+            <p>Encuentra el combo ideal para crear tu espacio de estudio, trabajo, gaming o entretenimiento. Cuéntanos qué necesitas y cuánto quieres invertir.</p>
+            <div class="hero-buttons">
+                <a href="#personalizar" class="btn btn-primary">Comenzar a Armar</a>
+                <a href="#combos" class="btn btn-outline">Ver Combos Armados</a>
+            </div>
+            <p class="frase">Rápido, personalizado y adaptado a tu presupuesto.</p>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Setup moderno para trabajo y estudio">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROBLEMA -->
+    <section id="problema" class="section-padding problema-bg">
+        <div class="container">
+            <div class="text-center" style="max-width: 800px; margin: 0 auto 3rem;">
+                <h2>Armar un espacio puede ser más complicado de lo que parece.</h2>
+                <p>Un escritorio por aquí. Un monitor por allá. Un soporte que quizá necesitas. Un teclado que no sabes si combina. Y cuando empiezas a sumar todo, el presupuesto cambia.<br><strong>Por eso creamos una forma más sencilla de hacerlo.</strong></p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card text-center">
+                    <h3>Demasiadas opciones</h3>
+                    <p>Encontrar los productos adecuados puede tomar horas de investigación.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Presupuesto limitado</h3>
+                    <p>No siempre sabes qué productos priorizar para aprovechar al máximo tu inversión.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Productos que no combinan</h3>
+                    <p>Comprar por separado puede terminar en un espacio poco funcional y desordenado.</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <h3>Nosotros convertimos todo eso en una solución.</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2>De una idea a tu espacio.</h2>
+            </div>
+            
+            <div class="grid-4">
+                <div class="card text-center">
+                    <div class="step-number">01</div>
+                    <h4>CUÉNTANOS</h4>
+                    <p>Dinos qué espacio tienes, para qué lo utilizarás y cuánto quieres invertir.</p>
+                </div>
+                <div class="card text-center">
+                    <div class="step-number">02</div>
+                    <h4>ANALIZAMOS</h4>
+                    <p>Identificamos qué productos realmente necesitas.</p>
+                </div>
+                <div class="card text-center">
+                    <div class="step-number">03</div>
+                    <h4>ARMAMOS TU COMBO</h4>
+                    <p>Seleccionamos una combinación de productos que tenga sentido para tu espacio y presupuesto.</p>
+                </div>
+                <div class="card text-center">
+                    <div class="step-number">04</div>
+                    <h4>TE LO PRESENTAMOS</h4>
+                    <p>Recibes tu propuesta y puedes realizar tu pedido directamente con nosotros.</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="#" class="btn btn-primary" onclick="window.open(getWaLink('Hola Set UP, me gustaría recibir una propuesta para armar mi espacio.'), '_blank'); return false;">QUIERO MI PROPUESTA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBOS PRINCIPALES -->
+    <section id="combos" class="section-padding problema-bg">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2>Elige cómo quieres empezar.</h2>
+                <p>Combos pensados para diferentes necesidades y presupuestos.</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Combo 1 -->
+                <div class="card combo-card">
+                    <h3>COMBO STARTER</h3>
+                    <p>Para comenzar desde cero con lo esencial.</p>
+                    <div class="combo-price">Desde S/ XXX</div>
+                    <ul class="combo-list">
+                        <li>Escritorio básico</li>
+                        <li>Teclado y Mouse</li>
+                        <li>Accesorios esenciales</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="background-color: var(--brand-black); color: white;" onclick="window.open(getWaLink('Hola Set UP, estoy interesado en el Combo Starter. Quisiera conocer los productos disponibles y el precio actual.'), '_blank'); return false;">QUIERO ESTE COMBO</a>
+                </div>
+                
+                <!-- Combo 2 -->
+                <div class="card combo-card" style="border-color: var(--brand-accent); border-width: 2px;">
+                    <h3>COMBO STUDY / WORK</h3>
+                    <p>Para trabajar o estudiar cómodamente.</p>
+                    <div class="combo-price">Desde S/ XXX</div>
+                    <ul class="combo-list">
+                        <li>Escritorio ergonómico</li>
+                        <li>Monitor</li>
+                        <li>Teclado y Mouse</li>
+                        <li>Soporte de monitor</li>
+                        <li>Organización de cables</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="window.open(getWaLink('Hola Set UP, estoy interesado en el Combo Study/Work. Quisiera conocer los productos disponibles y el precio actual.'), '_blank'); return false;">QUIERO ESTE COMBO</a>
+                </div>
+                
+                <!-- Combo 3 -->
+                <div class="card combo-card">
+                    <h3>COMBO GAMING / PRO</h3>
+                    <p>La solución más completa y de alto rendimiento.</p>
+                    <div class="combo-price">Desde S/ XXX</div>
+                    <ul class="combo-list">
+                        <li>Escritorio amplio</li>
+                        <li>Monitor de alta tasa de refresco</li>
+                        <li>Teclado y Mouse mecánicos</li>
+                        <li>Headset</li>
+                        <li>Iluminación y Accesorios</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="background-color: var(--brand-black); color: white;" onclick="window.open(getWaLink('Hola Set UP, estoy interesado en el Combo Gaming/Pro. Quisiera conocer los productos disponibles y el precio actual.'), '_blank'); return false;">QUIERO ESTE COMBO</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONALIZACIÓN (FORMULARIO INTERACTIVO) -->
+    <section id="personalizar" class="section-padding">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="text-center" style="margin-bottom: 2rem;">¿Quieres que armemos tu combo a medida?</h2>
+                <p class="text-center" style="margin-bottom: 3rem; color: #9CA3AF;">Indícanos tus preferencias y generaremos un mensaje con la información para asesorarte de forma personalizada.</p>
+                
+                <form id="interactive-form">
+                    <div class="form-group">
+                        <label>¿Qué espacio quieres crear?</label>
+                        <div class="options-grid">
+                            <label><input type="radio" name="space" value="Estudio" checked> <span class="option-label">Estudio</span></label>
+                            <label><input type="radio" name="space" value="Trabajo"> <span class="option-label">Trabajo</span></label>
+                            <label><input type="radio" name="space" value="Gaming"> <span class="option-label">Gaming</span></label>
+                            <label><input type="radio" name="space" value="Creator"> <span class="option-label">Creator</span></label>
+                            <label><input type="radio" name="space" value="Entretenimiento"> <span class="option-label">Entretenimiento</span></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>¿Cuánto quieres invertir aproximadamente?</label>
+                        <div class="options-grid">
+                            <label><input type="radio" name="budget" value="Menos de S/500" checked> <span class="option-label">Menos de S/500</span></label>
+                            <label><input type="radio" name="budget" value="S/500 - S/1,000"> <span class="option-label">S/500 - S/1,000</span></label>
+                            <label><input type="radio" name="budget" value="S/1,000 - S/2,000"> <span class="option-label">S/1,000 - S/2,000</span></label>
+                            <label><input type="radio" name="budget" value="Más de S/2,000"> <span class="option-label">Más de S/2,000</span></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>¿Qué necesitas?</label>
+                        <div class="options-grid">
+                            <label><input type="radio" name="needs" value="Escritorio"> <span class="option-label">Escritorio</span></label>
+                            <label><input type="radio" name="needs" value="Monitor"> <span class="option-label">Monitor</span></label>
+                            <label><input type="radio" name="needs" value="Teclado + Mouse"> <span class="option-label">Teclado + Mouse</span></label>
+                            <label><input type="radio" name="needs" value="Audio"> <span class="option-label">Audio</span></label>
+                            <label><input type="radio" name="needs" value="Iluminación"> <span class="option-label">Iluminación</span></label>
+                            <label><input type="radio" name="needs" value="Organización"> <span class="option-label">Organización</span></label>
+                            <label><input type="radio" name="needs" value="Todo el setup" checked> <span class="option-label">Todo el setup</span></label>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" style="margin-top: 2.5rem;">
+                        <button type="button" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;" onclick="generateFormWA()">CONTINUAR POR WHATSAPP</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="faq" class="section-padding problema-bg">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="text-center" style="margin-bottom: 3rem;">Preguntas Frecuentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">¿Tengo que saber qué productos necesito? <span>+</span></div>
+                <div class="faq-answer">No. Puedes explicarnos qué quieres conseguir y nosotros te ayudamos a identificar qué productos necesitas.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">¿Puedo decirles cuánto quiero gastar? <span>+</span></div>
+                <div class="faq-answer">Sí. El presupuesto es uno de los factores que utilizaremos para construir tu propuesta.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">¿Puedo modificar un combo? <span>+</span></div>
+                <div class="faq-answer">Sí. Los combos funcionan como una base y pueden adaptarse según tus necesidades.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">¿Los productos son nuevos? <span>+</span></div>
+                <div class="faq-answer">Todos los productos ofrecidos son seleccionados bajo garantía y las condiciones exactas se indican al enviarte la propuesta.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">¿Cómo realizo mi pedido? <span>+</span></div>
+                <div class="faq-answer">Actualmente coordinamos los pedidos de forma personalizada y directa por WhatsApp.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section-padding cta-final">
+        <div class="container">
+            <h2>Deja de imaginar tu espacio. Empieza a construirlo.</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--brand-gray-dark);">Cuéntanos qué necesitas y cuánto quieres invertir. Nosotros hacemos el resto.</p>
+            <a href="#" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;" onclick="window.open(getWaLink('Hola Set UP, quiero armar mi espacio. ¿Cómo podemos empezar?'), '_blank'); return false;">ARMAR MI ESPACIO POR WHATSAPP</a>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--brand-gray-dark);">Respuesta personalizada. Sin compromiso.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="logo.png" alt="Set UP Logo" style="height: 40px; margin-bottom: 1rem; filter: brightness(0) invert(1);" onerror="this.onerror=null; this.style.display='none'; document.getElementById('footer-text-logo').style.display='block';">
+                    <h3 id="footer-text-logo" style="display: none; color: var(--brand-white);">Set UP</h3>
+                    <p style="color: var(--brand-gray);">Soluciones para crear mejores espacios de trabajo, estudio y entretenimiento.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--brand-white);">Navegación</h4>
+                    <ul>
+                        <li style="margin-bottom: 0.5rem;"><a href="#problema">Problema</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#combos">Combos</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#personalizar">Armar Combo</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#faq">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--brand-white);">Contacto</h4>
+                    <ul>
+                        <li><a href="#" onclick="window.open(getWaLink('Hola Set UP'), '_blank'); return false;">WhatsApp: +51 998 112 578</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Set UP. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="#" class="wa-float" onclick="window.open(getWaLink('Hola Set UP, quiero información sobre los combos para armar mi espacio.'), '_blank'); return false;" aria-label="Contactar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- LÓGICA DE INTERFAZ -->
+    <script>
+        // 1. Menú móvil
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. Acordeón de FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Cerrar otras respuestas
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        const otherIcon = otherItem.querySelector('.faq-question span');
+                        if(otherIcon) otherIcon.textContent = '+';
+                    }
+                });
+                
+                // Cambiar estado de la respuesta clickeada
+                item.classList.toggle('active');
+                const icon = item.querySelector('.faq-question span');
+                if (item.classList.contains('active')) {
+                    icon.textContent = '-';
+                } else {
+                    icon.textContent = '+';
+                }
+            });
+        });
+
+        // 3. Generar mensaje de WhatsApp desde el formulario
+        function generateFormWA() {
+            const space = document.querySelector('input[name="space"]:checked').value;
+            const budget = document.querySelector('input[name="budget"]:checked').value;
+            const needs = document.querySelector('input[name="needs"]:checked').value;
+            
+            const message = `Hola Set UP, quiero armar mi espacio personalizado.\n\n*Tipo de espacio:* ${space}\n*Presupuesto:* ${budget}\n*Necesito:* ${needs}\n\nQuisiera recibir una recomendación basándome en esto.`;
+            
+            window.open(getWaLink(message), '_blank');
+        }
+    </script>
+</body>
+</html>
