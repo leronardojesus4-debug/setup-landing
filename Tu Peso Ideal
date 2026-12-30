@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de IMC y TMB con plan de alimentación | Perú</title>
+<meta name="claude:search" content="Calculadora gratuita de IMC y metabolismo basal (TMB) con plan de alimentación semanal usando alimentos peruanos disponibles en Metro, Mass y Precio Uno. Ingresa sexo, edad, talla, peso y nivel de actividad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--bg:#f7f9f8;--card:#ffffff;--green:#1f7a5a;--green-d:#155a42;--lime:#b8e25f;--line:#dfe7e3;--warn:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eaf2ee;--muted:#a9b9b1;--bg:#0e1714;--card:#17241f;--green:#4fc49a;--green-d:#2fa37c;--lime:#b8e25f;--line:#2a3d36;--warn:#f0c46b;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#eaf2ee;--muted:#a9b9b1;--bg:#0e1714;--card:#17241f;--green:#4fc49a;--green-d:#2fa37c;--lime:#b8e25f;--line:#2a3d36;--warn:#f0c46b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:700;color:var(--green);text-decoration:none;font-size:18px}
+.nav a.link{color:var(--ink);text-decoration:none;font-size:14px;margin-left:18px}
+.hero{padding:72px 0 56px;background:linear-gradient(135deg,var(--green) 0%,var(--green-d) 100%);color:#fff}
+.hero h1{font-size:clamp(30px,5vw,50px);max-width:720px}
+.hero p{max-width:620px;margin-top:14px;color:#e4f5ee;font-size:17px}
+.btn{display:inline-block;margin-top:26px;padding:14px 26px;border-radius:999px;background:var(--lime);color:#11291f;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+section{padding:56px 0}
+.sec-title{font-size:clamp(24px,4vw,34px);margin-bottom:8px}
+.sec-sub{color:var(--muted);margin-bottom:28px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+form{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;font-weight:400;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.seg input:checked + span{background:var(--green);color:#fff;border-color:var(--green)}
+.full{grid-column:1/-1}
+.submit{background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer;font-size:15px}
+.submit:hover{background:var(--green-d)}
+.err{color:#b3261e;font-size:14px;min-height:20px}
+.results{display:none;margin-top:28px;display:none}
+.res-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.big{font-size:44px;font-weight:700;color:var(--green);line-height:1}
+.big small{font-size:16px;color:var(--muted);font-weight:400}
+.bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#7ec8e3 0%,#4fc49a 40%,#f0c46b 65%,#e07a5f 100%);position:relative;margin:16px 0 8px}
+.pin{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.warn{color:var(--warn);font-size:14px;margin-top:10px}
+.plan-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tag{background:var(--lime);color:#11291f;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.day h3{font-size:17px;margin-bottom:10px;color:var(--green)}
+.day ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.day li b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.stores{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.store h3{font-size:18px;margin-bottom:6px}
+.store p{font-size:14px;color:var(--muted)}
+.store ul{padding-left:18px;margin-top:8px;font-size:14px}
+footer{padding:36px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio">Tu Peso Ideal</a>
+    <div>
+      <a class="link" href="#calculadora">Calcular</a>
+      <a class="link" href="#plan">Plan</a>
+      <a class="link" href="#tiendas">Dónde comprar</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Conoce tu IMC y tu metabolismo basal, y recibe un plan con comida peruana</h1>
+      <p>Ingresa tu sexo, edad, talla, peso y nivel de actividad. Calculamos tu IMC y tu TMB, y te damos un plan semanal con alimentos que encuentras en Metro, Mass y Precio Uno.</p>
+      <a class="btn" href="#calculadora">Calcular ahora</a>
+    </div>
+  </div>
+
+  <section id="calculadora">
+    <div class="wrap">
+      <h2 class="sec-title">Calculadora</h2>
+      <p class="sec-sub">Usamos la fórmula de Mifflin-St Jeor, una de las más usadas para estimar el metabolismo basal. Los resultados son orientativos.</p>
+      <div class="card">
+        <form id="calc-form" novalidate>
+          <div class="full">
+            <label>Sexo</label>
+            <div class="seg">
+              <label><input type="radio" name="sexo" value="M" checked><span>Hombre</span></label>
+              <label><input type="radio" name="sexo" value="F"><span>Mujer</span></label>
+            </div>
+          </div>
+          <div>
+            <label for="edad">Edad (años)</label>
+            <input id="edad" type="number" min="18" max="90" step="1" placeholder="Ej. 30" required>
+          </div>
+          <div>
+            <label for="talla">Talla (cm)</label>
+            <input id="talla" type="number" min="120" max="230" step="0.5" placeholder="Ej. 168" required>
+          </div>
+          <div>
+            <label for="peso">Peso (kg)</label>
+            <input id="peso" type="number" min="30" max="250" step="0.1" placeholder="Ej. 70" required>
+          </div>
+          <div>
+            <label for="actividad">Nivel de actividad</label>
+            <select id="actividad">
+              <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+              <option value="1.375" selected>Ligero (ejercicio 1 a 3 días por semana)</option>
+              <option value="1.55">Moderado (ejercicio 3 a 5 días por semana)</option>
+              <option value="1.725">Intenso (ejercicio 6 a 7 días por semana)</option>
+            </select>
+          </div>
+          <div class="full">
+            <button class="submit" type="submit">Calcular mi IMC y TMB</button>
+            <p class="err" id="err" role="alert"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="results" id="results">
+        <div class="res-grid" style="margin-top:28px">
+          <div class="card">
+            <h3>Tu IMC</h3>
+            <div class="big" id="imc-val">--</div>
+            <p id="imc-cat" style="margin-top:8px;font-weight:600"></p>
+            <div class="bar"><div class="pin" id="imc-pin" style="left:0%"></div></div>
+            <p class="note">Rangos de la OMS: bajo peso menor a 18.5, normal de 18.5 a 24.9, sobrepeso de 25 a 29.9, obesidad desde 30.</p>
+          </div>
+          <div class="card">
+            <h3>Tu TMB</h3>
+            <div class="big" id="tmb-val">--</div>
+            <p class="note">kcal al día en reposo, lo que tu cuerpo gasta solo para mantener sus funciones.</p>
+            <h3 style="margin-top:18px">Gasto diario estimado</h3>
+            <div class="big" style="font-size:30px" id="get-val">--</div>
+            <p class="note">TMB multiplicado por tu nivel de actividad.</p>
+          </div>
+        </div>
+        <p class="warn" id="warn"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" style="display:none">
+    <div class="wrap">
+      <div class="plan-head">
+        <div>
+          <h2 class="sec-title">Tu plan semanal</h2>
+          <p class="sec-sub" style="margin-bottom:0">Porciones calculadas para tu gasto diario. Son sugerencias, no un plan médico.</p>
+        </div>
+        <span class="tag" id="plan-tag"></span>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+  </section>
+
+  <section id="tiendas">
+    <div class="wrap">
+      <h2 class="sec-title">Dónde conseguir los alimentos</h2>
+      <p class="sec-sub">Todos los productos del plan son comunes en el Perú. Los precios varían por tienda y fecha, así que revísalos antes de comprar.</p>
+      <div class="stores">
+        <div class="card store">
+          <h3>Metro</h3>
+          <p>Ideal para comprar en mayor cantidad.</p>
+          <ul>
+            <li>Pollo entero y pechuga</li>
+            <li>Huevos por maple</li>
+            <li>Avena, quinua y kiwicha</li>
+            <li>Lentejas, frejoles y garbanzos</li>
+            <li>Atún y jurel en lata</li>
+          </ul>
+        </div>
+        <div class="card store">
+          <h3>Mass</h3>
+          <p>Supermercado con frutas y verduras frescas.</p>
+          <ul>
+            <li>Palta, plátano, manzana y naranja</li>
+            <li>Camote, papa, zanahoria y espinaca</li>
+            <li>Lácteos: leche, yogur natural y queso fresco</li>
+            <li>Arroz integral y maní sin sal</li>
+          </ul>
+        </div>
+        <div class="card store">
+          <h3>Precio Uno</h3>
+          <p>Opción económica para básicos.</p>
+          <ul>
+            <li>Arroz, fideos integrales y avena</li>
+            <li>Menestras en bolsa</li>
+            <li>Pescados de conserva</li>
+            <li>Cebolla, tomate y ajo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Esta herramienta da estimaciones generales y no reemplaza la consulta con un médico o nutricionista. Si estás embarazada, tienes una condición de salud, tomas medicamentos o eres menor de 18 años, consulta con tu médico antes de seguir un plan.</p>
+    <p style="margin-top:10px">Fuente de referencia del IMC: Organización Mundial de la Salud.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('calc-form');
+  var err=document.getElementById('err');
+
+  // Menú semanal: cada opción tiene una plantilla con porciones para tres niveles de energía.
+  // Niveles: 0 = hasta 1900 kcal, 1 = 1900 a 2400 kcal, 2 = más de 2400 kcal.
+  var MENU={
+    desayuno:[
+      {t:'Avena {0} cocida con leche y {1} plátano', g:[['40 g','50 g','70 g'],['1','1','2']]},
+      {t:'Pan integral con {0} y {1} de palta', g:[['2 huevos','2 huevos','3 huevos'],['1/4','1/2','1/2']]},
+      {t:'Yogur natural con {0} de kiwicha y manzana', g:[['150 g','200 g','250 g'],['2 cdas','3 cdas','4 cdas']]}
+    ],
+    almuerzo:[
+      {t:'Arroz integral {0} con pollo guisado {1} y ensalada', g:[['120 g','160 g','200 g'],['120 g','150 g','180 g']]},
+      {t:'Lentejas {0} con arroz {1} y tomate con cebolla', g:[['120 g','150 g','180 g'],['120 g','150 g','180 g']]},
+      {t:'Sudado de pescado (jurel o caballa) {0} con camote {1}', g:[['120 g','150 g','180 g'],['150 g','200 g','250 g']]}
+    ],
+    cena:[
+      {t:'Tortilla de espinaca con papa sancochada ({0})', g:[['2 huevos y 150 g de papa','2 huevos y 200 g de papa','3 huevos y 250 g de papa']]},
+      {t:'Quinua {0} con pollo desmenuzado {1} y verduras salteadas', g:[['100 g','120 g','150 g'],['100 g','120 g','150 g']]},
+      {t:'Atún en agua ({0}) con ensalada y {1} de palta', g:[['1 lata','1 lata','2 latas'],['1/4','1/2','1/2']]}
+    ],
+    snack:[
+      {t:'Manzana con {0} de maní sin sal', g:[['10 g','15 g','20 g']]},
+      {t:'Plátano con {0} de yogur natural', g:[['1 unidad','1 unidad','2 unidades']]}
+    ]
+  };
+  var DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+
+  function fillSafe(opt,tier){
+    var s=opt.t;
+    opt.g.forEach(function(group,i){
+      var v=group[tier];
+      if(v===undefined) v=group[group.length-1];
+      s=s.replace('{'+i+'}',v);
+    });
+    return s;
+  }
+
+  function renderPlan(get){
+    var tier=get<=1900?0:(get<=2400?1:2);
+    var tags=['Plan de alrededor de 1800 kcal','Plan de alrededor de 2200 kcal','Plan de alrededor de 2600 kcal'];
+    document.getElementById('plan-tag').textContent=tags[tier];
+    var html='';
+    for(var d=0;d<7;d++){
+      var b=MENU.desayuno[d%MENU.desayuno.length];
+      var l=MENU.almuerzo[d%MENU.almuerzo.length];
+      var c=MENU.cena[d%MENU.cena.length];
+      var s=MENU.snack[d%MENU.snack.length];
+      html+='<article class="card day"><h3>'+DIAS[d]+'</h3><ul>'+
+        '<li><b>Desayuno</b>'+fillSafe(b,tier)+'</li>'+
+        '<li><b>Almuerzo</b>'+fillSafe(l,tier)+'</li>'+
+        '<li><b>Cena</b>'+fillSafe(c,tier)+'</li>'+
+        '<li><b>Snack</b>'+fillSafe(s,tier)+'</li>'+
+        '</ul></article>';
+    }
+    document.getElementById('days').innerHTML=html;
+    document.getElementById('plan').style.display='block';
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    err.textContent='';
+    var sexo=form.querySelector('input[name="sexo"]:checked').value;
+    var edad=parseFloat(document.getElementById('edad').value);
+    var talla=parseFloat(document.getElementById('talla').value);
+    var peso=parseFloat(document.getElementById('peso').value);
+    var act=parseFloat(document.getElementById('actividad').value);
+
+    if(!(edad>=18&&edad<=90)){err.textContent='Ingresa una edad entre 18 y 90 años.';return;}
+    if(!(talla>=120&&talla<=230)){err.textContent='Ingresa una talla entre 120 y 230 cm.';return;}
+    if(!(peso>=30&&peso<=250)){err.textContent='Ingresa un peso entre 30 y 250 kg.';return;}
+
+    var m=talla/100;
+    var imc=peso/(m*m);
+    var base=10*peso+6.25*talla-5*edad;
+    var tmb=sexo==='M'?base+5:base-161;
+    var get=tmb*act;
+
+    document.getElementById('imc-val').textContent=imc.toFixed(1);
+    var cat;
+    if(imc<18.5){cat='Bajo peso';}
+    else if(imc<25){cat='Peso normal';}
+    else if(imc<30){cat='Sobrepeso';}
+    else {cat='Obesidad';}
+    document.getElementById('imc-cat').textContent=cat;
+    document.getElementById('imc-pin').style.left=Math.min(100,Math.max(0,(imc-15)/25*100))+'%';
+    document.getElementById('tmb-val').innerHTML=Math.round(tmb)+' <small>kcal</small>';
+    document.getElementById('get-val').innerHTML=Math.round(get)+' <small>kcal/día</small>';
+
+    var warn='';
+    if(imc<18.5) warn='Tu IMC indica bajo peso. Consulta con un médico antes de cambiar tu alimentación.';
+    else if(imc>=30) warn='Tu IMC indica obesidad. Te recomendamos acompañar el plan con un médico o nutricionista.';
+    document.getElementById('warn').textContent=warn;
+
+    document.getElementById('results').style.display='block';
+    renderPlan(get);
+    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
+</body>
+</html>
